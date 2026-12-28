@@ -40,6 +40,10 @@ class GrassHandoff {
         std::erase_if(cells_, [&](const State& s) {
             return std::none_of(attached.begin(), attached.end(), [&](const Cell& c) { return c.x == s.x && c.y == s.y; });
         });
+        // A later cell can be the first evidence of native grass on this frame.
+        // Decide whether to wait for bare cells before committing any handoffs.
+        if (!seen_)
+            seen_ = std::any_of(attached.begin(), attached.end(), [](const Cell& c) { return c.native != 0; });
         for (const auto& c : attached) {
             auto it = std::find_if(cells_.begin(), cells_.end(), [&](const State& s) { return c.x == s.x && c.y == s.y; });
             if (it == cells_.end()) it = cells_.insert(cells_.end(), State{c.x, c.y, now});
@@ -48,7 +52,6 @@ class GrassHandoff {
             if (c.native != s.count) {
                 s.count = c.native;
                 s.changed = now;
-                if (c.native) seen_ = true;
             }
             // Once the game has taken over, a later change of its grass never brings ours back.
             if (!s.done) {

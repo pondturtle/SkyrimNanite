@@ -688,6 +688,32 @@ TEST_CASE("Our grass thins out once the game has its own", "[grass-handoff]") {
     CHECK_FALSE(mask.IsVisible(1, 0));
 }
 
+TEST_CASE("A mixed first grass update does not depend on grid order", "[grass-handoff]") {
+    for (bool reverse : {false, true}) {
+        GrassHandoff tracker;
+        tracker.fadeOutSeconds = 1.;
+        ActiveCellMask mask;
+        std::array cells{GrassHandoff::Cell{0, 0, true, 0}, GrassHandoff::Cell{1, 0, true, 3}};
+        if (reverse) std::swap(cells[0], cells[1]);
+        auto step = [&](double now) {
+            mask.Reset(0x3c);
+            tracker.Update(now, cells, 0., mask);
+        };
+        step(0.);
+        CHECK(tracker.Events().empty());
+        CHECK(tracker.Leaving().empty());
+        step(.2);
+        step(1.3);
+        CHECK(mask.IsVisible(0, 0));
+        CHECK_FALSE(mask.IsVisible(1, 0));
+        step(GrassHandoff::maxWaitSeconds);
+        REQUIRE(tracker.Events().size() == 1);
+        CHECK(tracker.Events()[0].x == 0);
+        step(GrassHandoff::maxWaitSeconds + 1.);
+        CHECK_FALSE(mask.IsVisible(0, 0));
+    }
+}
+
 TEST_CASE("Without native grass ours follows the objects", "[grass-handoff]") {
     GrassHandoff tracker;
     ActiveCellMask mask;
