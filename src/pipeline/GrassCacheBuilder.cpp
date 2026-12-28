@@ -97,7 +97,8 @@ void readCell(const fs::path &p, const GrassCookOptions &opts, PendingCell &out)
             auto at = first;
             for (const auto &v : kept)
             {
-                const float yaw = std::atan2(v.yawY, v.yawX);
+                // CGID stores the first row (cos, -sin) of a mesh-to-world rotation.
+                const float yaw = std::atan2(-v.yawY, v.yawX);
                 const float scale = std::clamp(1.f + v.scaleVariation, .35f, 2.2f) * opts.scaleBoost;
                 auto &tuft = out.tufts[at++];
                 std::ranges::copy(v.pos, tuft.pos);
@@ -403,7 +404,7 @@ void BuildDistantGrassCache(const fs::path &grassDir, std::string_view worldspac
 namespace
 {
 constexpr uint32_t grassIndexMagic = 0x58495247; // GRIX
-constexpr uint32_t grassRecipe = 1;              // Raise when the same input would give another cache.
+constexpr uint32_t grassRecipe = 2;              // Raise when the same input would give another cache.
 constexpr size_t grassIndexLimit = 64u << 20;
 
 class IndexWriter

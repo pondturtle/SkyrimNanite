@@ -424,10 +424,15 @@ TEST_CASE("Upgrading a 0.2.0 cache rebuilds even an explicit world list once", "
     CHECK_FALSE(upgrade.Current());
     CHECK(upgrade.additions.empty());
     CHECK(upgrade.key != record->key);
-    // Published one-click-3 key for the same inputs. Old failures must not invalidate a working cache.
+    // A one-click-3 cache for this fixture also predates the grass yaw change.
     record->key = 0x3249e22270364347ull;
     SaveRecord(folder, *record);
-    write(folder / "failed.ini", "[Failed]\r\nKey=3249e22270364347\r\nMessage=Old failure\r\n");
+    CHECK_FALSE(Inspect(game, plan, folder).Current());
+    CHECK(upgrade.key != record->key);
+    // Old failures must not invalidate a working cache.
+    record->key = upgrade.key;
+    SaveRecord(folder, *record);
+    write(folder / "failed.ini", std::format("[Failed]\r\nKey={:016x}\r\nMessage=Old failure\r\n", upgrade.key));
     CHECK(Inspect(game, plan, folder).Current());
 }
 

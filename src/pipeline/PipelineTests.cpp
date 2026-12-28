@@ -4398,7 +4398,11 @@ TEST_CASE("Grass cooking uses winning cells, deterministic transforms and local 
     CHECK(cache.meshes[0].flags == 0);
     REQUIRE(cache.instances.size() == 3);
     CHECK(cache.instances[1].pos[0] == 49155.f);
-    CHECK(cache.instances[0].packed == PackGrassInstanceMeta(0, 1.5707963f, 1.25f * 1.15f, .75f));
+    // writeTestCell maps local +X to world -Y. Check the draw direction independently of the packer.
+    const float angle = float((cache.instances[0].packed >> 8) & 255u) * (6.28318530718f / 255.f);
+    CHECK(std::abs(std::cos(angle)) < .013f);
+    CHECK(std::sin(angle) < -.999f);
+    CHECK(cache.instances[0].packed == PackGrassInstanceMeta(0, -1.5707963f, 1.25f * 1.15f, .75f));
     CHECK(cache.cells[1].instanceOffset == 2);
     CHECK(cache.cells[0].aabbMax[2] > 11.f);
     auto file = scratch.path / "grass.sgrs";

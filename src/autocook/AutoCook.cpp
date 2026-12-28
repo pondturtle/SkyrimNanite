@@ -29,7 +29,7 @@
 namespace snan::autocook {
 namespace {
 // Raise this when the cooker writes something a finished build does not have yet.
-constexpr std::string_view kBuildFormat = "one-click-3"; // Rebuild world.sfx and rescan BOS 3.x swaps.
+constexpr std::string_view kBuildFormat = "one-click-4"; // Recook grass with corrected CGID yaw.
 
 std::string lower(std::string_view text) {
     std::string out(text);
