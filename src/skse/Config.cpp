@@ -661,6 +661,27 @@ bool Config::DrawFilterReady(std::uint32_t filter, std::uint32_t objectsBit, std
     return excludeTrees ? (filter & objectsBit) != 0 : filter == (objectsBit | treesBit);
 }
 
+static std::string NgioOverlapWarning(int dyndolodMode, bool extendDistance) {
+    if (dyndolodMode == 2)
+        return "NGIO DynDOLOD-Grass-Mode=2 draws grass past active cells and can overlap SkyrimNanite. "
+               "Set DynDOLOD-Grass-Mode=1 in NGIO, or turn Distant grass off.";
+    if (dyndolodMode == 0 && extendDistance)
+        return "NGIO Extend-grass-distance=true draws grass past active cells and can overlap SkyrimNanite. "
+               "Set DynDOLOD-Grass-Mode=1 in NGIO, or turn Distant grass off.";
+    return {};
+}
+
+// NGIO-NG uses SimpleIni on GrassControl.ini. Keep the older sectionless format separate.
+std::string DetectNgioNgOverlap(std::string_view text) {
+    CSimpleIniA ini;
+    ini.SetUnicode();
+    ini.SetMultiLine();
+    if (text.empty() || text.contains('\0') || ini.LoadData(text.data(), text.size()) < 0) return {};
+    const auto mode = static_cast<int>(ini.GetLongValue("GrassConfig", "DynDOLOD-Grass-Mode", 0));
+    const bool extend = ini.GetBoolValue("GrassConfig", "Extend-grass-distance", false);
+    return NgioOverlapWarning(mode == 1 || mode == 2 ? mode : 0, extend);
+}
+
 std::string DetectNgioExtendedGrassOverlap(std::string_view text) {
     auto trim = [](std::string_view s) {
         while (!s.empty() && (s.front() == ' ' || s.front() == '\t' || s.front() == '\r' || s.front() == '\n'))
@@ -712,12 +733,6 @@ std::string DetectNgioExtendedGrassOverlap(std::string_view text) {
             if (const auto b = parseBool(val)) extendDistance = *b;
         }
     }
-    if (dyndolodMode == 2)
-        return "NGIO DynDOLOD-Grass-Mode=2 draws grass past active cells and can overlap SkyrimNanite. "
-               "Set DynDOLOD-Grass-Mode=1 in NGIO, or turn Distant grass off.";
-    if (dyndolodMode == 0 && extendDistance)
-        return "NGIO Extend-grass-distance=true draws grass past active cells and can overlap SkyrimNanite. "
-               "Set DynDOLOD-Grass-Mode=1 in NGIO, or turn Distant grass off.";
-    return {};
+    return NgioOverlapWarning(dyndolodMode, extendDistance);
 }
 } // namespace snan::skse

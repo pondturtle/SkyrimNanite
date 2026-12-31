@@ -6242,12 +6242,14 @@ void InstallLateHooks() {
                     runtime.visitCandidates.push_back(w);
             }
         }
-        if (::GetModuleHandleW(L"GrassControl.dll") || ::GetModuleHandleW(L"NetScriptFramework.Runtime.dll")) {
+        const bool ngioNg = ::GetModuleHandleW(L"NGIO-NG.dll") != nullptr;
+        if (ngioNg || ::GetModuleHandleW(L"GrassControl.dll") || ::GetModuleHandleW(L"NetScriptFramework.Runtime.dll")) {
             const auto dataRoot = startup.gameFolder.empty() ? std::filesystem::path(L"Data") : (startup.gameFolder / L"Data");
             std::string ngioIni = autocook::ReadText(dataRoot / L"SKSE/Plugins/GrassControl.ini");
-            if (ngioIni.empty()) ngioIni = autocook::ReadText(dataRoot / L"NetScriptFramework/Plugins/GrassControl.config.txt");
+            if (!ngioNg && ngioIni.empty())
+                ngioIni = autocook::ReadText(dataRoot / L"NetScriptFramework/Plugins/GrassControl.config.txt");
             if (!ngioIni.empty()) {
-                runtime.ngioWarning = DetectNgioExtendedGrassOverlap(ngioIni);
+                runtime.ngioWarning = ngioNg ? DetectNgioNgOverlap(ngioIni) : DetectNgioExtendedGrassOverlap(ngioIni);
                 if (!runtime.ngioWarning.empty() && runtime.settings.enableDistantGrass)
                     spdlog::warn("[Grass] {}", runtime.ngioWarning);
             }

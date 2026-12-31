@@ -302,5 +302,6 @@ struct Config {
 // Inspects NGIO's GrassControl.ini / GrassControl.config.txt for settings that render native grass
 // outside Skyrim's attached 5x5 grid (rings 3-10), which overlaps SkyrimNanite distant grass.
 // Returns empty when no overlap is configured.
+std::string DetectNgioNgOverlap(std::string_view grassControlIni);
 std::string DetectNgioExtendedGrassOverlap(std::string_view grassControlText);
 } // namespace snan::skse

@@ -7844,6 +7844,21 @@ TEST_CASE("Config loads TreeSway, TreeSwayStrength, and CSSnowCover with bounds 
     std::filesystem::remove_all(dir, ec);
 }
 
+TEST_CASE("NGIO-NG checks the GrassConfig section using its SimpleIni settings", "[config][grass][ngio]") {
+    const std::string prefix = "[GrassConfig]\nExtend-grass-distance=true\nDynDOLOD-Grass-Mode=";
+    CHECK_FALSE(DetectNgioNgOverlap(prefix + "0").empty());
+    CHECK(DetectNgioNgOverlap(prefix + "1").empty());
+    CHECK(DetectNgioNgOverlap(prefix + "0x01").empty());
+    CHECK_FALSE(DetectNgioNgOverlap("[GrassConfig]\nDynDOLOD-Grass-Mode=2\n").empty());
+    CHECK_FALSE(DetectNgioNgOverlap(prefix + "1 ; comment").empty());
+    CHECK_FALSE(DetectNgioNgOverlap(prefix + "0\n[Debug]\nDynDOLOD-Grass-Mode=1").empty());
+    CHECK(DetectNgioNgOverlap("[Debug]\nDynDOLOD-Grass-Mode=2\n").empty());
+    CHECK_FALSE(DetectNgioNgOverlap(prefix + "0\nDynDOLODGrassMode=1").empty());
+    CHECK(DetectNgioNgOverlap("[GrassConfig]\nExtend-grass-distance=false\n").empty());
+    CHECK(DetectNgioNgOverlap(prefix + "0" + '\0').empty());
+    CHECK(DetectNgioNgOverlap("").empty());
+}
+
 TEST_CASE("DetectNgioExtendedGrassOverlap flags overlapping NGIO AE and SE configs only",
           "[config][grass][ngio]") {
     // NGIO AE (GrassControl.ini): mode 1 is safe (no extended native grass).
