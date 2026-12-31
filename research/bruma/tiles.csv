@@ -1,0 +1,4 @@
+world,cell_x,cell_y,tile,vertices_above_minus9000,top_z_approx,scanned_placements_in_tile
+BSHeartland,24,28,bsheartland.4.24.28.bto,1161,1994.55,0
+BSHeartland,24,28,bsheartland.8.24.24.bto,1161,1994.55,0
+BSHeartland,24,28,bsheartland.16.16.16.bto,1161,1994.55,0

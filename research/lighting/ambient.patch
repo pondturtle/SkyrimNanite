@@ -1,0 +1,30 @@
+--- a/src/viewer/NativeLighting.cpp
++++ b/src/viewer/NativeLighting.cpp
+@@ -332,7 +332,8 @@
+             feature("LODBlending", "SNAN_LOD_OBJECT", "Features/LODBlending.ini");
+         if (layout.contains("SSGISettings ssgiSettings")) {
+             macros.push_back({"SNAN_SSGI", "1"});
+-        } else {
++        } else if (!layout.contains("TonemapOwnerPostProcessingFallback")) {
++            // A leftover composite shader does not imply the old SSGI pass on CS 2.x.
+             // CS 1.0.0 runs AmbientCompositeCS.hlsl whenever ScreenSpaceGI is loaded and strips
+             // ambient from opaque surfaces (no ssgiSettings.ReplaceAmbient flag in b5 yet).
+             std::error_code ec;
+--- a/src/skse/UnitTests.cpp
++++ b/src/skse/UnitTests.cpp
+@@ -250,6 +250,15 @@
+         CHECK(error == "");
+         CHECK(mipBiasRow == 0);
+     }
++    // Leftover 1.0 files must not strip ambient on a host with a modern tonemap owner.
++    fs::create_directories(host / "Features");
++    std::ofstream(host / "Features/ScreenSpaceGI.ini") << "[Info]\n";
++    std::ofstream(host / "AmbientCompositeCS.hlsl") << "// unused\n";
++    std::ofstream(settings) << "{}";
++    const bool stale = compile("#ifdef SNAN_LEGACY_SSGI\n#error Unexpected legacy SSGI\n#endif");
++    INFO(error);
++    REQUIRE(stale);
++    fs::remove(host / "AmbientCompositeCS.hlsl");
+     // Before 2.27 there was no adapter.
+     fs::rename(host / "Common/ColorManagement.hlsli", host / "adapter");
+     const bool older = compile("#if !defined(SNAN_DYNAMIC_LL) || defined(SNAN_COLOR_MANAGEMENT)\n#error Expected Open Shaders without the adapter\n#endif");

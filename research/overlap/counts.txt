@@ -1,0 +1,24 @@
+d=16384 CS1=1 CS2=1 tiers=1 control=0 NaniteHigh=1 withLimit=1 marked=0
+d=18432 CS1=1 CS2=0 tiers=1 control=0 NaniteHigh=1 withLimit=1 marked=0
+d=19968 CS1=1 CS2=1 tiers=1 control=0 NaniteHigh=1 withLimit=1 marked=0
+d=24576 CS1=1 CS2=0 tiers=1 control=0 NaniteHigh=1 withLimit=1 marked=0
+d=32768 CS1=1 CS2=0 tiers=1 control=0 NaniteHigh=0 withLimit=0 marked=0
+d=34816 CS1=1 CS2=0 tiers=1 control=0 NaniteHigh=0 withLimit=0 marked=0
+d=38912 CS1=0 CS2=0 tiers=0 control=0 NaniteHigh=0 withLimit=0 marked=0
+d=40000 CS1=0 CS2=0 tiers=0 control=0 NaniteHigh=0 withLimit=0 marked=0
+d=41088 CS1=0 CS2=0 tiers=0 control=0 NaniteHigh=1 withLimit=1 marked=1
+d=41312 CS1=0 CS2=0 tiers=0 control=0 NaniteHigh=1 withLimit=1 marked=1
+d=47104 CS1=0 CS2=0 tiers=0 control=0 NaniteHigh=0 withLimit=0 marked=0
+stats=0 d=8192 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=0 d=10240 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=0 d=16384 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=0 d=18432 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=0 d=19968 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=0 d=24576 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=1 d=8192 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=1 d=10240 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=1 d=16384 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=1 d=18432 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=1 d=19968 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+stats=1 d=24576 CS40=1 CS6=0 markedAuto0=0 markedManual4=1 unmarkedAuto0=1 unmarkedManual40=1
+Paired synthetic checks: failures=0
