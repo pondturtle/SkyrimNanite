@@ -4686,9 +4686,11 @@ TEST_CASE("ExcludeTrees skips FormType::Tree placements while keeping statics", 
     scan.worldspaceFormId = 60;
     scan.meshes = {{"meshes\\landscape\\trees\\pine01.nif", world::FormType::Tree},
                    {"meshes\\landscape\\rocks\\rock01.nif", world::FormType::Static}};
-    scan.instances = {{0x901, 0x820, 0, 60}, {0x902, 0x821, 1, 60}};
+    scan.instances = {{0x901, 0x820, 0, 60}, {0x902, 0x821, 1, 60}, {0x903, 0x822, 0, 60}};
     scan.instances[0].type = world::FormType::Tree;
     scan.instances[1].type = world::FormType::Static;
+    // A static reuses the first mesh. Its own placement type still wins.
+    scan.instances[2].type = world::FormType::Static;
     auto asset = viewer::GenerateProceduralAsset(viewer::ProceduralShape::Tower, 2u, 12u);
     for (auto& mat : asset.materials) mat.diffusePath = "textures\\valid.dds";
     folder.Save(scan, {asset, asset});
@@ -4700,8 +4702,10 @@ TEST_CASE("ExcludeTrees skips FormType::Tree placements while keeping statics", 
     viewer::Scene scene;
     std::string error;
     REQUIRE(folder.Load(scene, options, error));
-    REQUIRE(scene.instances.size() == 1);
+    REQUIRE(scene.instances.size() == 2);
     CHECK(scene.instances.front().formId == 0x902);
+    CHECK(scene.instances.back().formId == 0x903);
+    CHECK_FALSE(scene.instances.back().treePlacement);
 }
 
 TEST_CASE("Even overlapping NIF, base and REFR exclusions preserve all six SPAR quest trees", "[exclusions][quest-tree]") {

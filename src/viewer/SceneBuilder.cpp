@@ -3142,14 +3142,11 @@ namespace snan::viewer
         }
         const auto skipPlacement = [&](const world::WorldInstance& wi) {
             if (!rules || !((wi.meshIndex < meshCount && excludedNifs[wi.meshIndex]) ||
-                            (rules->ExcludeTrees() &&
-                             (wi.type == world::FormType::Tree ||
-                              (wi.meshIndex < meshCount && swld.meshes[wi.meshIndex].type == world::FormType::Tree))) ||
+                            (rules->ExcludeTrees() && wi.type == world::FormType::Tree) ||
                             rules->MatchesBase(wi.baseFormId) || rules->MatchesRef(wi.formId)))
                 return false;
             ++skippedPlacements;
-            if (wi.type == world::FormType::Tree ||
-                (wi.meshIndex < meshCount && swld.meshes[wi.meshIndex].type == world::FormType::Tree)) ++skippedTrees;
+            if (wi.type == world::FormType::Tree) ++skippedTrees;
             if (auto it = skipFx.find(wi.formId); it != skipFx.end()) it->second = true;
             return true;
         };
