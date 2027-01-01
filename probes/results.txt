@@ -1,0 +1,124 @@
+SkyrimNanite 138e566872c762fb2740118903ed395a3e9c7f2f. Offline D3D11 WARP. Release, Windows x64.
+CS 1.9.1, 2.2.3 and dev a4979f3 use the same ShadowUpdate shader blob.
+Saved 1.6.1170 profile with separate 1.7.104.0 stock data as a proxy. No live frame or SKSE integration.
+
+1. Terrain-only scans, 128-pixel BC3. Slice counts here include the reserved zero index.
+actual
+Tamriel placements=252782 LAND=11186 ltex=67 normals=67 STHF 1905x1505 origin -233472,-176128 holes=0
+Virtual pages=11186 clusters=58676
+New diffuse slices with alpha-coverage preservation: 6, stacked grass crops: 0
+diffuse=49 normal=47 missing=15298 base=29446 paint=29975 normals=32574 snow=18094 water=11169 nativeEdges=475
+passed reload paired=0 layers=7
+authored pages anyPBR=8326 allPBR=6580 bad=0 unmappedBase=0
+defaulttest
+Tamriel placements=252782 LAND=11186 ltex=67 normals=67 STHF 1905x1505 origin -233472,-176128 holes=0
+Virtual pages=11186 clusters=58676
+null=15298 cells=4602 unresolved=0
+New diffuse slices with alpha-coverage preservation: 6, stacked grass crops: 0
+diffuse=49 normal=47 missing=0 base=44744 paint=29975 normals=44744 snow=18094 water=11169 nativeEdges=475
+passed reload paired=1 layers=7
+authored pages anyPBR=11186 allPBR=11182 bad=0 unmappedBase=0
+color
+Tamriel placements=252782 LAND=11186 ltex=67 normals=67 STHF 1905x1505 origin -233472,-176128 holes=0
+Virtual pages=11186 clusters=58676
+New diffuse slices with alpha-coverage preservation: 0, stacked grass crops: 0
+diffuse=49 normal=47 missing=15298 base=29446 paint=29975 normals=32574 snow=18094 water=11169 nativeEdges=475
+passed reload paired=0 layers=7
+authored pages anyPBR=8326 allPBR=6580 bad=0 unmappedBase=0
+heartland
+BSHeartland placements=54146 LAND=1414 ltex=70 normals=70 STHF 833x561 origin 12288,139264 holes=103920
+Virtual pages=1414 clusters=7183
+New diffuse slices with alpha-coverage preservation: 3, stacked grass crops: 0
+diffuse=46 normal=44 missing=226 base=5430 paint=5076 normals=5649 snow=3972 water=1413 nativeEdges=261
+passed reload paired=0 layers=7
+authored pages anyPBR=1328 allPBR=1021 bad=0 unmappedBase=0
+Control for defaulttest only: inject matching PBR Dirt02 and normal into null bases after scan.
+any residual 15298 quadrants 4602 cells
+weighted sample over recorded water 8562 quadrants 2914 cells
+at least half weight over recorded water 8556 quadrants 2909 cells
+Water comparison excludes cells without a recorded water plane. Quadrant boundaries can repeat.
+Coarse texels are stored RGBA, including reconciled boundaries. Every alpha matched.
+defaulttest diffuse paths same True normal identical True geo identical True STHF identical True
+changed diffuse BC3 []
+coarse pages changed 5895 texels 1099160 of 3232754 max 23 max-channel>=8 1045058 mean signed RGB per changed [18.584, 20.515, 9.312]
+color diffuse paths same True normal identical True geo identical True STHF identical True
+changed diffuse BC3 [('textures\\pbr\\landscape\\tundra01.dds', True), ('textures\\pbr\\landscape\\tundrarocks01.dds', True), ('textures\\pbr\\landscape\\fallforestleaves01.dds', True), ('textures\\pbr\\landscape\\fallforestdirt01.dds', True), ('textures\\pbr\\landscape\\volcanictundraminerals01.dds', True), ('textures\\pbr\\landscape\\volcanictundragravel01.dds', True)]
+coarse pages changed 1502 texels 214206 of 3232754 max 14 max-channel>=8 35720 mean signed RGB per changed [-3.409, -1.674, -0.874]
+
+Patched CLI terrain-only Tamriel payloads match color probe for all 5 terrain files.
+
+2. Heightmap and shader
+Probe.HeightMap.-2.1.2.2.-32767.32768.-368.550.dds 160x64 R16_UNORM => R16G16_UNORM
+direct channels=20480 raised=0 maxCodeError=1 failures=0
+sweep channels=20480 raised=0 maxCodeError=1 failures=0
+Probe.Terrain.HeightMap.-2.1.2.2.-368.550.dds 160x64 R16_UNORM => R16G16_UNORM
+direct channels=20480 raised=0 maxCodeError=1 failures=0
+sweep channels=20480 raised=0 maxCodeError=1 failures=0
+Tamriel.HeightMap.-57.-43.61.50.-32767.32768.-4629.4924.dds 3808x3008 R16_UNORM => R16G16_UNORM
+direct channels=22908928 raised=0 maxCodeError=1 failures=0
+sweep channels=22908928 raised=15961305 maxCodeError=1 failures=0
+Tamriel.Terrain.HeightMap.-57.-43.61.50.-4629.4924.dds 3808x3008 R16_UNORM => R16G16_UNORM
+direct channels=22908928 raised=0 maxCodeError=1 failures=0
+sweep channels=22908928 raised=15961255 maxCodeError=1 failures=0
+The upstream HLSL emitted warning X3203 at line 68. No changes were made to the shader.
+Duplicate output refused in all four cases. Sparse BSHeartland refused before output creation.
+Differences in game units. Positive means the first named surface is higher. Historical map has other inputs.
+common lattice n=2863616 zero=2863616 positive=0 negative=0 MAE=0 RMSE=0 p95=0 p99=0 max=0
+interpolated n=8590848 zero=2096455 positive=3346935 negative=3147458 MAE=8.86379 RMSE=20.9589 p95=32 p99=80 max=2674
+bilinear minus LAND n=11454464 zero=4960071 positive=3346935 negative=3147458 MAE=6.64784 RMSE=18.1509 p95=28 p99=72 max=2674
+archived minus LAND n=11454464 zero=7203811 positive=4250082 negative=571 MAE=331.914 RMSE=783.814 p95=1784 p99=2904 max=13008
+7.125 degree envelope minus full n=11454464 zero=4854149 positive=1582134 negative=5018181 MAE=10.5792 RMSE=24.3627 p95=44 p99=98 max=2520
+
+3. Tests
+red test cases:  1 |  0 passed | 1 failed assertions: 22 | 16 passed | 6 failed
+green All tests passed (22 assertions in 1 test case)
+base-suite test cases:   117 |   114 passed |  3 failed assertions: 46294 | 46276 passed | 18 failed
+suite test cases:   118 |   115 passed |  3 failed assertions: 46316 | 46298 passed | 18 failed
+subset All tests passed (45826 assertions in 115 test cases)
+RGB case: checker resident R,G 0,255 -> 132,130. Unrelated shared atlas mip G=255 in both.
+The same failures occur in both complete suites.
+9 CHECK( fs::equivalent(file(i), first / cold.meshes[i].snanRelPath) )
+6 CHECK( fs::equivalent(linked / file, opts.reuseDirectory / file) )
+1 REQUIRE( LinkBaseGrass(base, season, loaded, false) )
+2 CHECK( fs::equivalent(folder / "grass.sgrs", old / "grass.sgrs") == link )
+Filtered suite omits only Unchanged models are known*, Seasonal grass shares only* and Distant grass is taken*.
+
+4. Independent ground-noise fixture, extracted original and patched code
+ORIGINAL first bake: 10 unique inputs
+Distant ground noise leaves 80% of the brightness
+Distant ground tiles are 1.00x near landscape (9 blocks)
+Distant ground noise evened out
+unrelated.dds -> current
+textures\terrain\tamriel\tamriel.4.32.0.dds -> current
+after tile 9: Distant ground noise leaves 80% of the brightness
+Distant ground tiles are 1.25x near landscape (9 blocks)
+Distant ground tiles already match this ground noise and stay as they are
+textures\terrain\tamriel\tamriel.4.4.0.dds -> Stale SkyrimNanite cache. Rebuild for the current profile. First mismatch: textures\terrain\tamriel\tamriel.4.4.0.dds
+measured 16, tracked 8
+textures\terrain\tamriel\tamriel.4.60.0.dds -> current
+textures\landscape\other.dds -> current
+PATCHED first bake: 11 unique inputs
+Distant ground noise leaves 80% of the brightness
+Distant ground tiles are 1.00x near landscape (9 blocks)
+Distant ground noise evened out
+unrelated.dds -> current
+textures\terrain\tamriel\tamriel.4.32.0.dds -> Stale SkyrimNanite cache. Rebuild for the current profile. First mismatch: textures\terrain\tamriel\tamriel.4.32.0.dds
+after tile 9: Distant ground noise leaves 80% of the brightness
+Distant ground tiles are 1.25x near landscape (9 blocks)
+Distant ground tiles already match this ground noise and stay as they are
+textures\terrain\tamriel\tamriel.4.4.0.dds -> Stale SkyrimNanite cache. Rebuild for the current profile. First mismatch: textures\terrain\tamriel\tamriel.4.4.0.dds
+measured 16, tracked 16
+textures\terrain\tamriel\tamriel.4.60.0.dds -> Stale SkyrimNanite cache. Rebuild for the current profile. First mismatch: textures\terrain\tamriel\tamriel.4.60.0.dds
+textures\landscape\other.dds -> Stale SkyrimNanite cache. Rebuild for the current profile. First mismatch: textures\landscape\other.dds
+PASS
+
+5. Asset-free replay on unchanged upstream (new control tests)
+baseline fallback=2 sw=40 nw=180
+control fallback=0 sw=180 nw=180
+PASS
+Probe.Terrain.HeightMap.-2.1.2.2.-368.550.dds 160x64 R16_UNORM => R16G16_UNORM
+direct channels=20480 raised=0 maxCodeError=1 failures=0
+sweep channels=20480 raised=7537 maxCodeError=1 failures=0
+Probe.HeightMap.-2.1.2.2.-32767.32768.-368.550.dds 160x64 R16_UNORM => R16G16_UNORM
+direct channels=20480 raised=0 maxCodeError=1 failures=0
+sweep channels=20480 raised=7537 maxCodeError=1 failures=0

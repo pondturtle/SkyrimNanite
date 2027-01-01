@@ -1,0 +1,99 @@
+{
+  "upstream": "theosw/SkyrimNanite",
+  "base": "138e566872c762fb2740118903ed395a3e9c7f2f",
+  "environment": "Windows x64, MSVC 14.44 Release, D3D11 WARP",
+  "cs": {
+    "repository": "community-shaders/skyrim-community-shaders",
+    "active_1_9_1": "265c28f53767e94dac1c0c3b211a0aa37d8ec396",
+    "comparison_2_2_3": "28f7ff89e0feecca862a3cf0160d7ae59e219162",
+    "comparison_dev": "a4979f38027ea65ab72fab9650a58b97bd9960f6",
+    "path": "features/Terrain Shadows/Shaders/TerrainShadows/ShadowUpdate.cs.hlsl",
+    "blob": "011c7128cba3005bcb123ad30cd2b61f24cdca39"
+  },
+  "synthetic": {
+    "binding": [
+      "baseline fallback=2 sw=40 nw=180",
+      "control fallback=0 sw=180 nw=180"
+    ],
+    "noise": [
+      "measured 16, tracked 8",
+      "measured 16, tracked 16",
+      "1.00x near landscape (9 blocks)",
+      "1.25x near landscape (9 blocks)"
+    ],
+    "terrain_rgb": {
+      "filter": "[terrain-rgb]",
+      "upstream_failures": 6,
+      "patched_assertions": 22,
+      "patched_failures": 0
+    },
+    "height": {
+      "width": 160,
+      "height": 64,
+      "filename": {
+        "terrain": "Probe.Terrain.HeightMap.-2.1.2.2.-368.550.dds",
+        "custom": "Probe.HeightMap.-2.1.2.2.-32767.32768.-368.550.dds"
+      },
+      "maximum_error_in_output_codes": {
+        "direct": 1,
+        "sweep": 2
+      }
+    }
+  },
+  "profile_observations_only": {
+    "conditions": "Saved Skyrim 1.6.1170 profile with separate 1.7.104.0 stock assets. No game launch. Counts depend on inputs.",
+    "landscape_plugin": "Icfur Exist PBR landscapes.esp",
+    "default_txst": "DefaultPBRLand",
+    "local_form": "000800",
+    "example": {
+      "world": "Tamriel",
+      "cell": [
+        0,
+        0
+      ],
+      "land": "Skyrim.esm:00A9A2",
+      "winner": "Update.esm",
+      "no_btxt": [
+        0,
+        1
+      ],
+      "explicit_btxt": [
+        2,
+        3
+      ]
+    },
+    "tamriel": {
+      "pages": 11186,
+      "quadrants": 44744,
+      "fallback_quadrants": 15298,
+      "cells_with_fallback": 4602,
+      "coarse_texels": 3232754,
+      "changed_default_only": 1099160,
+      "changed_rgb_only": 214206,
+      "changed_rgb_slices": 6,
+      "dds_dimensions": [
+        3808,
+        3008
+      ],
+      "verified_land_heights": 11454464,
+      "max_warp_difference_in_output_codes": 1,
+      "interpolated_sthf_absolute_error_in_game_units": {
+        "p95": 28,
+        "p99": 72,
+        "max": 2674
+      }
+    },
+    "bsheartland": {
+      "version": "2.0.1",
+      "bounds_inclusive": [
+        3,
+        34,
+        54,
+        68
+      ],
+      "land_cells": 1414,
+      "missing_cells": 406,
+      "output": "rejected"
+    }
+  }
+}
